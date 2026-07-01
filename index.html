@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse — Share & Upvote Ideas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">💡 Pulse</div>
+      <p class="tagline">Share ideas. Vote for the ones that matter.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Submit new idea -->
+    <section class="submit-section">
+      <h2>Got an idea?</h2>
+      <form id="idea-form">
+        <input
+          type="text"
+          id="idea-input"
+          placeholder="Describe your idea in one sentence..."
+          maxlength="140"
+          autocomplete="off"
+        />
+        <button type="submit">Post Idea</button>
+      </form>
+      <!-- TODO: Add a character counter that shows remaining characters (e.g. "112 / 140") -->
+    </section>
+
+    <!-- Controls: sort + filter -->
+    <section class="controls">
+      <div class="sort-row">
+        <span class="control-label">Sort by:</span>
+        <!-- TODO: Make these sort buttons actually work — clicking "Top" should re-order ideas by vote count,
+             clicking "New" should re-order by date added -->
+        <button class="sort-btn active" data-sort="top">Top</button>
+        <button class="sort-btn" data-sort="new">New</button>
+      </div>
+
+      <div class="search-row">
+        <!-- TODO: Wire up this search input so typing filters the visible ideas in real time -->
+        <input type="text" id="search-input" placeholder="Search ideas..." />
+      </div>
+    </section>
+
+    <!-- Ideas list -->
+    <section class="ideas-section">
+      <ul id="ideas-list">
+        <!-- Ideas are rendered here by js/app.js -->
+      </ul>
+      <p id="empty-state" class="empty-state" style="display:none;">
+        No ideas yet — be the first to post one!
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Built with Claude Code · <a href="https://claude.ai/code" target="_blank">claude.ai/code</a></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+/* =====================================================
+   PULSE — base styles
+   ===================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple: #7c3aed;
+  --purple-l: #a78bfa;
+  --purple-pale: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --dark: #1e1b4b;
+  --text: #374151;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f9fafb;
+  --white: #ffffff;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 12px rgba(0,0,0,.05);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--purple); }
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+header {
+  background: var(--dark);
+  color: white;
+  padding: 28px 24px 24px;
+}
+.header-inner { max-width: 680px; margin: 0 auto; }
+.logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; }
+.tagline { font-size: 0.95rem; color: var(--purple-l); }
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  flex: 1;
+  width: 100%;
+}
+
+/* =====================================================
+   SUBMIT SECTION
+   ===================================================== */
+.submit-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.submit-section h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--dark);
+}
+#idea-form {
+  display: flex;
+  gap: 10px;
+}
+#idea-input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--dark);
+  outline: none;
+  transition: border-color 0.15s;
+}
+#idea-input:focus { border-color: var(--purple); }
+#idea-form button {
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+#idea-form button:hover { background: #6d28d9; }
+
+/* =====================================================
+   CONTROLS
+   ===================================================== */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.sort-row { display: flex; align-items: center; gap: 8px; }
+.control-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.sort-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sort-btn.active, .sort-btn:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+.search-row { flex: 1; min-width: 160px; max-width: 260px; }
+#search-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  color: var(--dark);
+  transition: border-color 0.15s;
+}
+#search-input:focus { border-color: var(--purple); }
+
+/* =====================================================
+   IDEAS LIST
+   ===================================================== */
+#ideas-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idea-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s;
+}
+.idea-card:hover { border-color: var(--purple-border); }
+
+/* Vote button */
+.vote-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--purple-pale);
+  border: 1px solid var(--purple-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  min-width: 52px;
+}
+.vote-btn:hover { background: var(--purple); border-color: var(--purple); }
+.vote-btn:hover .vote-arrow, .vote-btn:hover .vote-count { color: white; }
+.vote-btn.voted { background: var(--purple); border-color: var(--purple); }
+.vote-btn.voted .vote-arrow, .vote-btn.voted .vote-count { color: white; }
+.vote-arrow { font-size: 0.75rem; color: var(--purple); line-height: 1; }
+.vote-count { font-size: 1.1rem; font-weight: 800; color: var(--purple); line-height: 1; }
+
+/* Idea body */
+.idea-body { flex: 1; min-width: 0; }
+.idea-text { font-size: 0.95rem; color: var(--dark); font-weight: 500; margin-bottom: 6px; line-height: 1.5; }
+.idea-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Delete button */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #d1d5db;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.delete-btn:hover { color: #ef4444; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 24px;
+  font-size: 0.95rem;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* =====================================================
+   TODO: Add a toast / notification style here so that
+   when a user posts an idea, a small success message
+   briefly appears at the bottom of the screen.
+   ===================================================== */
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 520px) {
+  #idea-form { flex-direction: column; }
+  .controls { flex-direction: column; align-items: flex-start; }
+  .search-row { max-width: 100%; width: 100%; }
+}
